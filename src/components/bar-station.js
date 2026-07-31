@@ -15,7 +15,7 @@ export class BarStation {
     this.currentOrder = null;
     this.userSteps = [];
     this.selectedMilk = MILKS[0];
-    this.selectedSyrupName = 'Mocha Sauce';
+    this.selectedSyrupName = 'Asian Dolce Sauce';
     this.shotPlacement = 'bottom';
     this.boundKeyHandler = this.handleKeyPress.bind(this);
   }
@@ -24,7 +24,7 @@ export class BarStation {
     this.currentOrder = order || generateRandomOrder();
     this.userSteps = [];
     this.selectedMilk = MILKS[0];
-    this.selectedSyrupName = this.currentOrder.recipe.syrupName || 'Mocha Sauce';
+    this.selectedSyrupName = this.currentOrder.recipe.syrupName || 'Asian Dolce Sauce';
     this.shotPlacement = 'bottom';
     this.render();
     this.attachEventListeners();
@@ -147,10 +147,10 @@ export class BarStation {
               <div class="action-card">
                 <div class="action-title">1-TAP PUMP SYRUP / SAUCE</div>
                 <div class="chip-row mb-1">
+                  <button class="chip-btn ${this.selectedSyrupName === 'Asian Dolce Sauce' ? 'active' : ''}" data-syrup="Asian Dolce Sauce">AD Sauce</button>
                   <button class="chip-btn ${this.selectedSyrupName === 'Mocha Sauce' ? 'active' : ''}" data-syrup="Mocha Sauce">Mocha</button>
                   <button class="chip-btn ${this.selectedSyrupName === 'Vanilla Syrup' ? 'active' : ''}" data-syrup="Vanilla Syrup">Vanilla</button>
                   <button class="chip-btn ${this.selectedSyrupName === 'Classic Syrup' ? 'active' : ''}" data-syrup="Classic Syrup">Classic</button>
-                  <button class="chip-btn ${this.selectedSyrupName === 'Asian Dolce Sauce' ? 'active' : ''}" data-syrup="Asian Dolce Sauce">Dolce</button>
                 </div>
                 <div class="chip-row">
                   <span class="chip-label">Pumps:</span>
