@@ -1,0 +1,200 @@
+/* Mode 2: Bar Station Simulator CSS Layout */
+.bar-station-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 340px;
+  gap: 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.station-side,
+.station-center {
+  display: flex;
+  flex-direction: column;
+}
+
+.side-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: #006241;
+  background: rgba(0, 98, 65, 0.15);
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 98, 65, 0.3);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.hotkey-tip {
+  padding: 12px;
+  font-size: 11px;
+}
+
+.tip-title {
+  font-weight: 800;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+.hotkey-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  color: #94a3b8;
+}
+
+.vessels-stage {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  min-height: 360px;
+}
+
+.step-sequence-box {
+  margin-top: 16px;
+  padding: 16px;
+}
+
+.sequence-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.sequence-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.step-item {
+  display: flex;
+  gap: 8px;
+  font-size: 12.5px;
+  padding: 4px 8px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 4px;
+  margin-bottom: 4px;
+  color: #f1f5f9;
+}
+
+.step-num {
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+.empty-step {
+  font-size: 12px;
+  color: #64748b;
+  font-style: italic;
+}
+
+.controls-deck {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.control-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.milk-btn.active {
+  background: #006241 !important;
+  color: #ffffff !important;
+  border-color: #34d399 !important;
+}
+
+.action-buttons-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-card {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.action-title {
+  font-size: 10px;
+  font-weight: 800;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+
+.action-card select,
+.action-card input {
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  background: #0f172a;
+  border: 1px solid #475569;
+  color: #f8fafc;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  width: 90%;
+  max-width: 480px;
+  padding: 28px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.success-icon {
+  color: #10b981;
+  font-size: 48px;
+}
+
+.error-icon {
+  color: #ef4444;
+  font-size: 48px;
+}
+
+.log-summary,
+.error-summary {
+  text-align: left;
+  padding: 12px;
+  font-size: 12.5px;
+  max-height: 200px;
+  overflow-y: auto;
+}

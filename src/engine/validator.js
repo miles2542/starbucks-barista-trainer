@@ -1,0 +1,168 @@
+// Step Sequence & Recipe Validator Engine
+import { SIZE_NAMES } from '../data/recipes.js';
+
+export function validateDrinkAssembly(order, userSteps) {
+  const { recipe, size, milk, shotsModifier, syrupModifier } = order;
+  const isHot = recipe.temp === 'hot';
+
+  const expectedShots = recipe.shots[size] + (shotsModifier || 0);
+  const expectedPumps = recipe.pumps[size] + (syrupModifier || 0);
+  const expectedMilkCode = milk.code;
+
+  const errors = [];
+  const stepLog = [];
+
+  const expectedSteps = recipe.pourSteps;
+
+  let userStepIdx = 0;
+
+  for (let i = 0; i < expectedSteps.length; i++) {
+    const exp = expectedSteps[i];
+    const userStep = userSteps[userStepIdx];
+
+    if (!userStep) {
+      errors.push(`Missing step ${i + 1}: Expected ${getStepDescription(exp, order)}`);
+      continue;
+    }
+
+    // Step type match
+    if (userStep.type !== exp.type) {
+      errors.push(`Wrong order at step ${userStepIdx + 1}: Expected '${getStepTypeTitle(exp.type)}', but you performed '${getStepTypeTitle(userStep.type)}'`);
+      userStepIdx++;
+      continue;
+    }
+
+    // Detailed verification per step type
+    switch (exp.type) {
+      case 'SYRUP': {
+        if (userStep.pumps !== expectedPumps) {
+          errors.push(`Syrup Pumps: Expected ${expectedPumps} pumps, got ${userStep.pumps}`);
+        }
+        if (recipe.code === 'CM' && userStep.syrupName !== 'Vanilla Syrup') {
+          errors.push(`Syrup Type: Caramel Macchiato MUST use Vanilla Syrup only!`);
+        }
+        stepLog.push(`✓ Added ${userStep.pumps} pumps of ${userStep.syrupName}`);
+        break;
+      }
+
+      case 'SHOTS': {
+        if (userStep.shots !== expectedShots) {
+          errors.push(`Shots Count: Expected ${expectedShots} Q-shots, got ${userStep.shots}`);
+        }
+        if (exp.placement === 'top' && userStep.placement !== 'top') {
+          errors.push(`Shot Placement: For Macchiatos, Q-shots MUST be poured ON TOP of milk/ice!`);
+        }
+        stepLog.push(`✓ Added ${userStep.shots} Q-shots (${exp.placement || 'bottom'})`);
+        break;
+      }
+
+      case 'ACTION': {
+        if (exp.action === 'STIR_SPOON' && userStep.action !== 'STIR_SPOON') {
+          errors.push(`Stir Rule: Mocha requires stirring with a spoon after shot & sauce!`);
+        }
+        stepLog.push(`✓ Stirred with spoon`);
+        break;
+      }
+
+      case 'STEAM_MILK': {
+        if (userStep.milkCode !== expectedMilkCode) {
+          errors.push(`Milk Choice: Expected ${milk.name}, got ${userStep.milkName || userStep.milkCode}`);
+        }
+        if (userStep.pitcherTarget !== exp.pitcherTarget && userStep.pitcherTarget !== size) {
+          errors.push(`Pitcher Fill: Steaming Pitcher should be filled to ${SIZE_NAMES[size]} Line!`);
+        }
+        if (recipe.id === 'mocha_hot' && userStep.foam === 'foam') {
+          errors.push(`Steam Milk: Hot Mocha requires steam 1-3s (no foam)!`);
+        }
+        stepLog.push(`✓ Steamed ${milk.name} in Pitcher to ${SIZE_NAMES[size]} Line`);
+        break;
+      }
+
+      case 'POUR_MILK': {
+        if (!isHot && userStep.milkCode !== expectedMilkCode) {
+          errors.push(`Milk Choice: Expected ${milk.name}, got ${userStep.milkName}`);
+        }
+        if (userStep.target !== exp.target) {
+          errors.push(`Milk Pour Line: Expected pour to '${formatLineName(exp.target)}', got '${formatLineName(userStep.target)}'`);
+        }
+        stepLog.push(`✓ Poured milk to ${formatLineName(exp.target)}`);
+        break;
+      }
+
+      case 'ADD_ICE': {
+        if (userStep.target !== exp.target) {
+          errors.push(`Ice Fill Line: Expected ice to '${formatLineName(exp.target)}', got '${formatLineName(userStep.target)}'`);
+        }
+        stepLog.push(`✓ Added ice to ${formatLineName(exp.target)}`);
+        break;
+      }
+
+      case 'TOPPING': {
+        if (userStep.topping !== exp.topping) {
+          errors.push(`Topping: Expected ${exp.topping}, got ${userStep.topping}`);
+        }
+        if (exp.pattern === '7-7-2' && userStep.pattern !== '7-7-2') {
+          errors.push(`Caramel Drizzle Pattern: Must be 7 vertical, 7 horizontal, 2 rounds (7-7-2)!`);
+        }
+        stepLog.push(`✓ Applied topping: ${exp.topping} (${exp.pattern || ''})`);
+        break;
+      }
+
+      case 'LID': {
+        if (userStep.lid !== exp.lid) {
+          errors.push(`Lid Selection: Expected ${exp.lid === 'dome_cap' ? 'Dome Cap' : 'Flat Lid'}, got ${userStep.lid}`);
+        }
+        stepLog.push(`✓ Capped with ${exp.lid}`);
+        break;
+      }
+    }
+
+    userStepIdx++;
+  }
+
+  // Extra unneeded steps check
+  if (userSteps.length > expectedSteps.length) {
+    errors.push(`Extra Steps: You performed ${userSteps.length} steps, but recipe only needs ${expectedSteps.length} steps.`);
+  }
+
+  const isSuccess = errors.length === 0;
+  return {
+    isSuccess,
+    errors,
+    stepLog
+  };
+}
+
+function getStepTypeTitle(type) {
+  const titles = {
+    SYRUP: 'Add Syrup/Sauce',
+    SHOTS: 'Queue Q-Shots',
+    ACTION: 'Stir with Spoon',
+    STEAM_MILK: 'Steam Milk in Pitcher',
+    POUR_MILK: 'Pour Milk to Line',
+    ADD_ICE: 'Add Ice to Line',
+    TOPPING: 'Add Topping',
+    LID: 'Put Lid on Cup'
+  };
+  return titles[type] || type;
+}
+
+function getStepDescription(exp, order) {
+  if (exp.type === 'SYRUP') return `Add ${order.recipe.syrupName} (${order.recipe.pumps[order.size]} pumps)`;
+  if (exp.type === 'SHOTS') return `Queue ${order.recipe.shots[order.size]} Q-Shots`;
+  if (exp.type === 'POUR_MILK') return `Pour Milk to ${formatLineName(exp.target)}`;
+  if (exp.type === 'ADD_ICE') return `Add Ice to ${formatLineName(exp.target)}`;
+  return getStepTypeTitle(exp.type);
+}
+
+function formatLineName(lineKey) {
+  const names = {
+    'top_line': 'Top Line',
+    'middle_line': 'Middle Line',
+    'bottom_line': 'Bottom Line',
+    '6mm_rim': '6mm from Rim',
+    '12mm_rim': '12mm from Rim',
+    'size_line': 'Pitcher Size Line'
+  };
+  return names[lineKey] || lineKey;
+}

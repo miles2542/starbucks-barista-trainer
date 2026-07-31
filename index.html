@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starbucks Barista Recipe Trainer v2</title>
+  <meta name="description" content="Accelerate Starbucks recipe memorization and bar-station cup fulfillment with Spaced-Repetition (SRS) drilling and interactive vessel line simulators.">
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <link rel="stylesheet" href="./src/styles/ticket.css">
+  <link rel="stylesheet" href="./src/styles/quiz.css">
+  <link rel="stylesheet" href="./src/styles/vessels.css">
+  <link rel="stylesheet" href="./src/styles/station.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Application Header -->
+    <header class="app-header">
+      <div class="brand-logo">
+        <div class="brand-icon">S</div>
+        <span>BARISTA RECIPE TRAINER</span>
+      </div>
+      <nav class="nav-tabs">
+        <button id="navMode1" class="nav-tab active">Mode 1: Spec Quiz</button>
+        <button id="navMode2" class="nav-tab">Mode 2: Bar Station Sim</button>
+        <button id="navDashboard" class="nav-tab">SRS Dashboard</button>
+      </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main id="mainContainer" class="app-main"></main>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

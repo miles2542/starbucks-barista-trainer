@@ -1,0 +1,56 @@
+/* Vessels & Fill Lines Styling */
+.vessel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  user-select: none;
+}
+
+.vessel-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.vessel-svg {
+  width: 220px;
+  height: 320px;
+  overflow: visible;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+
+.line-marker {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.line-marker:hover {
+  stroke-width: 4.5px;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
+}
+
+.line-marker.active-target {
+  stroke: #38bdf8 !important;
+  stroke-width: 5px !important;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 1));
+}
+
+.line-text {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  fill: #f8fafc;
+  user-select: none;
+}
+
+.line-text.red-text {
+  fill: #ef4444;
+}
+
+.line-text.amber-text {
+  fill: #f59e0b;
+}
