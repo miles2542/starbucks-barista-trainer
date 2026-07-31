@@ -1,9 +1,9 @@
 /* Mode 2: Bar Station Simulator CSS Layout */
 .bar-station-layout {
   display: grid;
-  grid-template-columns: 260px 1fr 340px;
-  gap: 20px;
-  max-width: 1300px;
+  grid-template-columns: 250px 1fr 370px;
+  gap: 16px;
+  max-width: 1360px;
   margin: 0 auto;
   align-items: start;
 }
@@ -14,105 +14,150 @@
   flex-direction: column;
 }
 
+.side-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
 .side-title {
   font-size: 11px;
   font-weight: 800;
-  color: #006241;
-  background: rgba(0, 98, 65, 0.15);
-  padding: 6px 10px;
+  color: var(--sbux-green);
+  background: rgba(0, 98, 65, 0.12);
+  padding: 5px 10px;
   border-radius: 4px;
-  border: 1px solid rgba(0, 98, 65, 0.3);
-  margin-bottom: 12px;
+  border: 1px solid rgba(0, 98, 65, 0.25);
   text-align: center;
+  flex: 1;
 }
 
 .hotkey-tip {
-  padding: 12px;
+  padding: 10px;
   font-size: 11px;
 }
 
 .tip-title {
   font-weight: 800;
-  color: #38bdf8;
-  margin-bottom: 6px;
+  color: #0284c7;
+  margin-bottom: 4px;
 }
 
 .hotkey-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  color: #94a3b8;
+  gap: 3px;
+  color: var(--text-muted);
+  font-size: 10.5px;
 }
 
 .vessels-stage {
   display: flex;
   justify-content: center;
-  gap: 20px;
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid #334155;
-  border-radius: 12px;
-  padding: 20px;
-  min-height: 360px;
+  gap: 16px;
+  background: var(--stage-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 16px;
+  min-height: 350px;
 }
 
 .step-sequence-box {
-  margin-top: 16px;
-  padding: 16px;
+  margin-top: 12px;
+  padding: 12px;
 }
 
 .sequence-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
-  color: #cbd5e1;
-  margin-bottom: 10px;
+  color: var(--text-main);
+  margin-bottom: 8px;
 }
 
 .sequence-list {
   list-style: none;
   padding: 0;
   margin: 0;
-  max-height: 160px;
+  max-height: 180px;
   overflow-y: auto;
 }
 
 .step-item {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  font-size: 12.5px;
-  padding: 4px 8px;
-  background: rgba(255,255,255,0.04);
+  font-size: 12px;
+  padding: 5px 8px;
+  background: var(--stage-bg);
+  border: 1px solid var(--panel-border);
   border-radius: 4px;
   margin-bottom: 4px;
-  color: #f1f5f9;
+  color: var(--text-main);
 }
 
 .step-num {
   font-weight: 800;
-  color: #38bdf8;
+  color: #0284c7;
+  min-width: 18px;
+}
+
+.step-desc {
+  flex: 1;
+}
+
+.step-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.step-btn {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  color: var(--text-main);
+  padding: 2px 6px;
+  font-size: 11px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.step-btn:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.step-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.delete-step-btn {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
 }
 
 .empty-step {
-  font-size: 12px;
-  color: #64748b;
+  font-size: 11.5px;
+  color: var(--text-muted);
   font-style: italic;
 }
 
 .controls-deck {
-  padding: 16px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .control-group label {
   display: block;
   font-size: 11px;
   font-weight: 700;
-  color: #94a3b8;
-  margin-bottom: 6px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
 }
 
 .btn-group {
@@ -122,49 +167,79 @@
 }
 
 .milk-btn.active {
-  background: #006241 !important;
+  background: var(--sbux-green) !important;
   color: #ffffff !important;
-  border-color: #34d399 !important;
+  border-color: var(--sbux-light-green) !important;
 }
 
 .action-buttons-grid {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .action-card {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid #334155;
+  background: var(--stage-bg);
+  border: 1px solid var(--panel-border);
   border-radius: 6px;
-  padding: 8px 10px;
+  padding: 6px 8px;
 }
 
 .action-title {
   font-size: 10px;
   font-weight: 800;
-  color: #cbd5e1;
-  margin-bottom: 6px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
 }
 
-.action-card select,
-.action-card input {
+.chip-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.chip-row.mb-1 {
+  margin-bottom: 4px;
+}
+
+.chip-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.chip-btn {
+  background: var(--panel-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-main);
   padding: 4px 8px;
-  font-size: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
   border-radius: 4px;
-  background: #0f172a;
-  border: 1px solid #475569;
-  color: #f8fafc;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
 }
 
-/* Modal Overlay */
+.chip-btn:hover {
+  background: var(--input-border);
+}
+
+.chip-btn.active {
+  background: var(--sbux-green) !important;
+  color: #ffffff !important;
+  border-color: var(--sbux-light-green) !important;
+}
+
+/* Result Modal Overlay */
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0,0,0,0.85);
+  background: rgba(0,0,0,0.75);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,27 +249,27 @@
 
 .modal-content {
   width: 90%;
-  max-width: 480px;
-  padding: 28px;
-  border-radius: 12px;
+  max-width: 460px;
+  padding: 24px;
+  border-radius: 8px;
   text-align: center;
 }
 
 .success-icon {
-  color: #10b981;
-  font-size: 48px;
+  color: #059669;
+  font-size: 40px;
 }
 
 .error-icon {
-  color: #ef4444;
-  font-size: 48px;
+  color: #dc2626;
+  font-size: 40px;
 }
 
 .log-summary,
 .error-summary {
   text-align: left;
-  padding: 12px;
-  font-size: 12.5px;
-  max-height: 200px;
+  padding: 10px;
+  font-size: 12px;
+  max-height: 180px;
   overflow-y: auto;
 }

@@ -10,6 +10,7 @@ export const SIZE_NAMES = {
 
 export const MILKS = [
   { id: 'whole', name: 'Whole Milk (Default)', code: 'WM' },
+  { id: 'coconut', name: 'Coconut Milk', code: 'CO' },
   { id: 'oat', name: 'Oat Milk', code: 'OM' },
   { id: 'soy', name: 'Soy Milk', code: 'SM' },
   { id: 'almond', name: 'Almond Milk', code: 'AM' },
@@ -28,15 +29,13 @@ export const RECIPES = [
     syrupName: 'Mocha Sauce',
     stirSpoon: true,
     steamTime: '1-3s (no foam)',
-    steamTimeSec: { min: 1, max: 3 },
     vessel: 'hot_cup',
-    pitcherTarget: 'size_line', // Short, Tall, Grande, Venti line
+    pitcherTarget: 'size_line',
     cupMilkLine: '12mm_rim',
     iceTarget: null,
     topping: 'whip_cream',
     toppingDetail: 'Stir round, then top middle',
     lid: 'flat_lid',
-    // Exact Pour Order Steps
     pourSteps: [
       { type: 'SYRUP', name: 'Mocha Sauce', amountKey: 'pumps' },
       { type: 'SHOTS', amountKey: 'shots', placement: 'bottom' },
@@ -81,11 +80,10 @@ export const RECIPES = [
     temp: 'hot',
     shots: { short: 1, tall: 2, grande: 2, venti: 3 },
     pumps: { short: 1, tall: 2, grande: 3, venti: 4 },
-    syrupType: 'vanilla_syrup', // CM uses Vanilla only for flavor syrup
-    syrupName: 'Vanilla Syrup',
+    syrupType: 'vanilla_syrup',
+    syrupName: 'Vanilla Syrup', // default Vanilla; customer can request Classic
     stirSpoon: false,
     steamTime: '1-3s (standard)',
-    steamTimeSec: { min: 1, max: 3 },
     vessel: 'hot_cup',
     pitcherTarget: 'size_line',
     cupMilkLine: '12mm_rim',
@@ -125,6 +123,59 @@ export const RECIPES = [
       { type: 'ADD_ICE', target: '12mm_rim' },
       { type: 'SHOTS', amountKey: 'shots', placement: 'top' },
       { type: 'TOPPING', topping: 'caramel_drizzle', pattern: '7-7-2' },
+      { type: 'LID', lid: 'flat_lid' }
+    ]
+  },
+  {
+    id: 'scde_iced',
+    code: 'SCDE',
+    name: 'Salted Caramel Cold Foam Dolce Espresso',
+    temp: 'iced',
+    shots: { short: 1, tall: 2, grande: 3, venti: 4 },
+    pumps: { short: 1, tall: 2, grande: 3, venti: 4 },
+    syrupType: 'dolce_sauce',
+    syrupName: 'Asian Dolce Sauce',
+    stirSpoon: false,
+    steamTime: null,
+    vessel: 'cold_cup',
+    cupMilkLine: null,
+    iceTarget: 'logo_top',
+    topping: 'cinnamon_powder',
+    toppingDetail: '3-4 shakes of cinnamon powder on top',
+    lid: 'flat_lid',
+    pourSteps: [
+      { type: 'SYRUP', name: 'Asian Dolce Sauce', amountKey: 'pumps' },
+      { type: 'SHOTS', amountKey: 'shots', placement: 'bottom' },
+      { type: 'ACTION', action: 'SWIRL_CUP', label: 'Swirl Cup to Mix' },
+      { type: 'ADD_ICE', target: 'logo_top' },
+      { type: 'POUR_FOAM', foamType: 'scde_foam', target: '6mm_rim' },
+      { type: 'TOPPING', topping: 'cinnamon_powder', pattern: '3-4_shakes' },
+      { type: 'LID', lid: 'flat_lid' }
+    ]
+  },
+  {
+    id: 'cde_iced',
+    code: 'CDE',
+    name: 'Coconut Dolce Espresso',
+    temp: 'iced',
+    shots: { short: 1, tall: 2, grande: 3, venti: 4 },
+    pumps: { short: 1, tall: 2, grande: 3, venti: 4 },
+    syrupType: 'dolce_sauce',
+    syrupName: 'Asian Dolce Sauce',
+    stirSpoon: true,
+    steamTime: null,
+    vessel: 'cold_cup',
+    cupMilkLine: 'middle_line',
+    iceTarget: 'logo_top',
+    topping: null,
+    lid: 'flat_lid',
+    pourSteps: [
+      { type: 'SYRUP', name: 'Asian Dolce Sauce', amountKey: 'pumps' },
+      { type: 'SHOTS', amountKey: 'shots', placement: 'bottom' },
+      { type: 'ACTION', action: 'STIR_SPOON', label: 'Mix/Stir' },
+      { type: 'POUR_MILK', milkCode: 'CO', target: 'middle_line' },
+      { type: 'ADD_ICE', target: 'logo_top' },
+      { type: 'POUR_FOAM', foamType: 'coconut_foam', target: '6mm_rim' },
       { type: 'LID', lid: 'flat_lid' }
     ]
   }

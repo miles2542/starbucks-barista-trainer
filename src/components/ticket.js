@@ -2,7 +2,6 @@
 import { RECIPES, SIZES, MILKS } from '../data/recipes.js';
 
 export function getRandomSizeWeighted() {
-  // Drastically reduce Short size chance (5% Short, 35% Tall, 40% Grande, 20% Venti)
   const rand = Math.random();
   if (rand < 0.05) return 'short';
   if (rand < 0.40) return 'tall';
@@ -11,7 +10,7 @@ export function getRandomSizeWeighted() {
 }
 
 export function generateRandomOrder() {
-  const isModified = Math.random() < 0.10; // 10% modified, 90% base recipe
+  const isModified = Math.random() < 0.10;
   const recipe = RECIPES[Math.floor(Math.random() * RECIPES.length)];
   const size = getRandomSizeWeighted();
 
@@ -19,10 +18,10 @@ export function generateRandomOrder() {
     recipe,
     size,
     isModified,
-    milk: MILKS[0], // Whole Milk by default
+    milk: MILKS[0], // Whole Milk default
     shotsModifier: 0,
     syrupModifier: 0,
-    customNote: '',
+    requestedSyrupName: recipe.syrupName,
     ticketBox: {
       decaf: '',
       shots: '',
@@ -33,25 +32,39 @@ export function generateRandomOrder() {
     }
   };
 
-  if (isModified) {
-    const modType = Math.floor(Math.random() * 3);
-    if (modType === 0) {
-      // Custom milk
-      const customMilk = MILKS[1 + Math.floor(Math.random() * (MILKS.length - 1))];
-      order.milk = customMilk;
-      order.ticketBox.milk = customMilk.code;
-    } else if (modType === 1) {
-      // Extra shot (+1 shot)
-      order.shotsModifier = 1;
-      order.ticketBox.shots = '+1 Shot';
-    } else if (modType === 2) {
-      // Extra pump (+1 pump)
-      order.syrupModifier = 1;
-      order.ticketBox.syrup = '+1 Pump';
+  // Caramel Macchiato can use Vanilla or Classic syrup per customer request
+  if (recipe.code === 'CM') {
+    const useClassic = Math.random() < 0.5;
+    if (useClassic) {
+      order.requestedSyrupName = 'Classic Syrup';
+      order.ticketBox.syrup = 'CL';
+    } else {
+      order.requestedSyrupName = 'Vanilla Syrup';
+      order.ticketBox.syrup = 'VN';
     }
   }
 
-  // Generate random order metadata
+  // CDE default milk is Coconut Milk
+  if (recipe.code === 'CDE') {
+    order.milk = MILKS.find(m => m.id === 'coconut') || MILKS[0];
+    order.ticketBox.milk = 'CO';
+  }
+
+  if (isModified) {
+    const modType = Math.floor(Math.random() * 3);
+    if (modType === 0 && recipe.code !== 'CDE') {
+      const customMilk = MILKS[2 + Math.floor(Math.random() * (MILKS.length - 2))];
+      order.milk = customMilk;
+      order.ticketBox.milk = customMilk.code;
+    } else if (modType === 1) {
+      order.shotsModifier = 1;
+      order.ticketBox.shots = '+1 Shot';
+    } else if (modType === 2) {
+      order.syrupModifier = 1;
+      order.ticketBox.syrup = (order.ticketBox.syrup ? order.ticketBox.syrup + ' ' : '') + '+1 Pump';
+    }
+  }
+
   const names = ['Ms Quyen', 'Alex M.', 'David K.', 'Sarah T.', 'John B.', 'Emma R.'];
   const name = names[Math.floor(Math.random() * names.length)];
   const time = new Date().toTimeString().split(' ')[0];
@@ -81,27 +94,27 @@ export function renderTicketHTML(order) {
 
       <div class="ticket-box-grid">
         <div class="box-cell">
-          <span class="box-label">Decaf:</span>
+          <span class="box-label">Decaf</span>
           <span class="box-value">${ticketBox.decaf}</span>
         </div>
         <div class="box-cell">
-          <span class="box-label">Shots:</span>
+          <span class="box-label">Shots</span>
           <span class="box-value">${ticketBox.shots}</span>
         </div>
         <div class="box-cell">
-          <span class="box-label">Syrup:</span>
+          <span class="box-label">Syrup</span>
           <span class="box-value">${ticketBox.syrup}</span>
         </div>
         <div class="box-cell">
-          <span class="box-label">Milk:</span>
+          <span class="box-label">Milk</span>
           <span class="box-value">${ticketBox.milk}</span>
         </div>
         <div class="box-cell">
-          <span class="box-label">Custom:</span>
+          <span class="box-label">Custom</span>
           <span class="box-value">${ticketBox.custom}</span>
         </div>
         <div class="box-cell drink-code-cell">
-          <span class="box-label">Drink:</span>
+          <span class="box-label">Drink</span>
           <span class="box-value drink-code">${ticketBox.drink}</span>
         </div>
       </div>
