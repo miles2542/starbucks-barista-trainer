@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starbucks Barista Recipe Trainer v2</title>
+  <meta name="description" content="Accelerate Starbucks recipe memorization and bar-station cup fulfillment with Spaced-Repetition (SRS) drilling and interactive vessel line simulators.">
+  <script type="module" crossorigin src="/assets/index-jvOyqRzD.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CJuskxeB.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Application Header -->
+    <header class="app-header">
+      <div class="brand-logo" id="brandLogo">
+        <!-- SVG injected dynamically -->
+        <span>BARISTA RECIPE TRAINER</span>
+      </div>
+      <nav class="nav-tabs">
+        <button id="navMode1" class="nav-tab active">Mode 1: Spec Quiz</button>
+        <button id="navMode2" class="nav-tab">Mode 2: Bar Station Sim</button>
+        <button id="navDashboard" class="nav-tab">SRS Dashboard</button>
+        <div class="cloud-sync-widget">
+          <input type="text" id="syncCodeInput" placeholder="Sync Code (e.g. MILES)" title="Enter a Sync Code to sync progress between Phone & PC">
+          <button id="syncNowBtn" class="btn btn-sm btn-secondary" title="Sync Cloud Progress">☁️ Sync</button>
+        </div>
+        <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Light/Dark Mode">
+          <span id="themeIcon">☀️</span> <span id="themeText">Light</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main id="mainContainer" class="app-main"></main>
+  </div>
+
+</body>
+</html>
