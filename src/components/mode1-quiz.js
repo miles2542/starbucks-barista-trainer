@@ -83,7 +83,7 @@ export class Mode1Quiz {
               <div class="form-group full-width">
                 <label class="checkbox-label">
                   <input type="checkbox" id="stirSpoonCheck">
-                  Requires Stirring with Spoon after Shot & Sauce
+                  Requires Stirring/Mixing with Spoon
                 </label>
               </div>
             ` : ''}
@@ -155,12 +155,12 @@ export class Mode1Quiz {
       const userStir = this.container.querySelector('#stirSpoonCheck').checked;
       if (!userStir) {
         isCorrect = false;
-        errors.push(`Stir Rule: Mocha MUST be stirred with spoon!`);
+        errors.push(`Stir Rule: ${recipe.name} MUST be stirred with spoon!`);
       }
     }
 
     const quality = isCorrect ? 5 : 0;
-    updateSRSItem(itemKey, quality);
+    updateSRSItem(recipe.id, size, quality);
     recordDrillResult(itemKey, isCorrect, { mode: 'mode1', errors });
 
     const resultEl = this.container.querySelector('#quizResult');

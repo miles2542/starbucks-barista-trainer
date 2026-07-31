@@ -4,7 +4,7 @@ import { createColdCupSVG } from './cold-cup.js';
 import { createPitcherSVG } from './pitcher.js';
 import { createHotCupSVG } from './hot-cup.js';
 import { validateDrinkAssembly } from '../engine/validator.js';
-import { updateSRSItem, getSRSItemKey } from '../engine/srs.js';
+import { updateSRSItem } from '../engine/srs.js';
 import { recordDrillResult } from '../utils/storage.js';
 import { MILKS } from '../data/recipes.js';
 
@@ -43,11 +43,15 @@ export class BarStation {
     let activeTarget = null;
 
     for (const step of this.userSteps) {
+      if (step.type === 'POUR_WATER') {
+        milkFillPct = 50;
+        activeTarget = step.target;
+      }
       if (step.type === 'STEAM_MILK') {
         if (step.steamTime !== 'no_steam') pitcherMilkPct = 85;
       }
       if (step.type === 'POUR_MILK') {
-        milkFillPct = step.target === 'top_line' ? 78 : (step.target === '12mm_rim' ? 88 : 55);
+        milkFillPct = step.target === 'top_line' ? 78 : (step.target === '12mm_rim' ? 88 : (step.target === 'logo_top' ? 68 : 55));
         activeTarget = step.target;
       }
       if (step.type === 'ADD_ICE') {
@@ -160,6 +164,14 @@ export class BarStation {
                 </div>
               </div>
 
+              <!-- Hot Water Chip -->
+              <div class="action-card">
+                <div class="action-title">POUR HOT WATER</div>
+                <div class="chip-row">
+                  <button id="hotWaterHalfChip" class="chip-btn flex-1">Hot Water to Half Cup</button>
+                </div>
+              </div>
+
               <!-- Shots Action Chips -->
               <div class="action-card">
                 <div class="action-title">1-TAP QUEUE Q-SHOTS [Q]</div>
@@ -200,6 +212,7 @@ export class BarStation {
                 <div class="chip-row">
                   <button class="chip-btn pour-milk-chip flex-1" data-target="middle_line">Middle Line</button>
                   <button class="chip-btn pour-milk-chip flex-1" data-target="top_line">Top Line</button>
+                  <button class="chip-btn pour-milk-chip flex-1" data-target="logo_top">Top of Logo</button>
                   <button class="chip-btn pour-milk-chip flex-1" data-target="12mm_rim">12mm Rim</button>
                 </div>
               </div>
@@ -226,10 +239,13 @@ export class BarStation {
               <!-- Topping Action Chips -->
               <div class="action-card">
                 <div class="action-title">ADD TOPPING [D]</div>
-                <div class="chip-row">
+                <div class="chip-row mb-1">
                   <button class="chip-btn topping-chip flex-1" data-topping="whip_cream" data-pattern="round_and_middle">Whip Cream</button>
                   <button class="chip-btn topping-chip flex-1" data-topping="caramel_drizzle" data-pattern="7-7-2">Caramel 7-7-2</button>
+                </div>
+                <div class="chip-row">
                   <button class="chip-btn topping-chip flex-1" data-topping="cinnamon_powder" data-pattern="3-4_shakes">Cinnamon (3-4 Shakes)</button>
+                  <button class="chip-btn topping-chip flex-1" data-topping="coffee_powder" data-pattern="3-4_shakes">Coffee Powder (3-4 Shakes)</button>
                 </div>
               </div>
 
@@ -300,6 +316,16 @@ export class BarStation {
         this.attachEventListeners();
       });
     });
+
+    // Hot Water Chip
+    const hotWaterChip = this.container.querySelector('#hotWaterHalfChip');
+    if (hotWaterChip) {
+      hotWaterChip.addEventListener('click', () => {
+        this.userSteps.push({ type: 'POUR_WATER', target: 'half_cup', label: 'Poured Hot Water to Half Cup' });
+        this.render();
+        this.attachEventListeners();
+      });
+    }
 
     // Shot Placement chips
     this.container.querySelectorAll('[data-placement]').forEach(btn => {
@@ -480,11 +506,10 @@ export class BarStation {
   validateAndShowResult() {
     window.removeEventListener('keydown', this.boundKeyHandler);
     const result = validateDrinkAssembly(this.currentOrder, this.userSteps);
-    const itemKey = getSRSItemKey(this.currentOrder.recipe.id, this.currentOrder.size);
 
     const quality = result.isSuccess ? 5 : 0;
-    updateSRSItem(itemKey, quality);
-    recordDrillResult(itemKey, result.isSuccess, { mode: 'mode2', errors: result.errors });
+    updateSRSItem(this.currentOrder.recipe.id, this.currentOrder.size, quality);
+    recordDrillResult(`${this.currentOrder.recipe.id}:${this.currentOrder.size}`, result.isSuccess, { mode: 'mode2', errors: result.errors });
 
     const modal = this.container.querySelector('#simResultModal');
     const body = this.container.querySelector('#modalBody');
@@ -528,6 +553,7 @@ export class BarStation {
 
 function formatStepSummary(step) {
   if (step.type === 'SYRUP') return `Add ${step.pumps} pumps ${step.syrupName}`;
+  if (step.type === 'POUR_WATER') return `Pour Hot Water to Half Cup`;
   if (step.type === 'SHOTS') return `Pull ${step.shots} Q-shots (${step.placement || 'bottom'})`;
   if (step.type === 'ACTION') return step.label || `Perform action`;
   if (step.type === 'STEAM_MILK') return step.steamTime === 'no_steam' ? `No Steam (Cold)` : `Steam ${step.milkName} (${step.foam})`;
@@ -545,6 +571,7 @@ function formatLineName(key) {
     'middle_line': 'Middle Line',
     'bottom_line': 'Bottom Line',
     'logo_top': 'Top of Logo',
+    'half_cup': 'Half Cup',
     '6mm_rim': '6mm Rim',
     '12mm_rim': '12mm Rim'
   };
@@ -555,7 +582,8 @@ function formatToppingName(key) {
   const names = {
     'whip_cream': 'Whip Cream',
     'caramel_drizzle': 'Caramel 7-7-2',
-    'cinnamon_powder': 'Cinnamon (3-4 Shakes)'
+    'cinnamon_powder': 'Cinnamon (3-4 Shakes)',
+    'coffee_powder': 'Coffee Powder (3-4 Shakes)'
   };
   return names[key] || key;
 }

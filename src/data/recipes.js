@@ -10,11 +10,11 @@ export const SIZE_NAMES = {
 
 export const MILKS = [
   { id: 'whole', name: 'Whole Milk (Default)', code: 'WM' },
+  { id: 'nonfat', name: 'Non-Fat Milk', code: 'NF' },
   { id: 'coconut', name: 'Coconut Milk', code: 'CO' },
   { id: 'oat', name: 'Oat Milk', code: 'OM' },
   { id: 'soy', name: 'Soy Milk', code: 'SM' },
-  { id: 'almond', name: 'Almond Milk', code: 'AM' },
-  { id: 'nonfat', name: 'Non-Fat Milk', code: 'NF' }
+  { id: 'almond', name: 'Almond Milk', code: 'AM' }
 ];
 
 export const RECIPES = [
@@ -81,7 +81,7 @@ export const RECIPES = [
     shots: { short: 1, tall: 2, grande: 2, venti: 3 },
     pumps: { short: 1, tall: 2, grande: 3, venti: 4 },
     syrupType: 'vanilla_syrup',
-    syrupName: 'Vanilla Syrup', // default Vanilla; customer can request Classic
+    syrupName: 'Vanilla Syrup',
     stirSpoon: false,
     steamTime: '1-3s (standard)',
     vessel: 'hot_cup',
@@ -177,6 +177,64 @@ export const RECIPES = [
       { type: 'ADD_ICE', target: 'logo_top' },
       { type: 'POUR_FOAM', foamType: 'coconut_foam', target: '6mm_rim' },
       { type: 'LID', lid: 'flat_lid' }
+    ]
+  },
+  {
+    id: 'adl_hot',
+    code: 'ADL',
+    name: 'Asian Dolce Latte',
+    temp: 'hot',
+    shots: { short: 1, tall: 2, grande: 3, venti: 4 },
+    pumps: { short: 2, tall: 3, grande: 4, venti: 5 },
+    syrupType: 'dolce_sauce',
+    syrupName: 'Asian Dolce Sauce',
+    stirSpoon: true,
+    steamTime: '1-3s (no foam)',
+    vessel: 'hot_cup',
+    pitcherTarget: 'size_line',
+    cupMilkLine: 'logo_top',
+    iceTarget: null,
+    topping: 'whip_cream',
+    toppingDetail: 'Whip Cream + 3-4 shakes coffee powder',
+    lid: 'flat_lid',
+    pourSteps: [
+      { type: 'SYRUP', name: 'Asian Dolce Sauce', amountKey: 'pumps' },
+      { type: 'POUR_WATER', target: 'half_cup', label: 'Hot Water to Half Cup' },
+      { type: 'ACTION', action: 'STIR_SPOON', label: 'Stir AD Sauce with Hot Water' },
+      { type: 'STEAM_MILK', milkCode: 'NF', duration: '1-3s', foam: 'no_foam', pitcherTarget: 'size_line' },
+      { type: 'POUR_MILK', milkCode: 'NF', target: 'logo_top' },
+      { type: 'SHOTS', amountKey: 'shots', placement: 'bottom' },
+      { type: 'TOPPING', topping: 'whip_cream', pattern: 'round_and_middle' },
+      { type: 'TOPPING', topping: 'coffee_powder', pattern: '3-4_shakes' },
+      { type: 'LID', lid: 'flat_lid' }
+    ]
+  },
+  {
+    id: 'adl_iced',
+    code: 'ADL',
+    name: 'Iced Asian Dolce Latte',
+    temp: 'iced',
+    shots: { short: 1, tall: 2, grande: 3, venti: 4 },
+    pumps: { short: 2, tall: 3, grande: 4, venti: 5 },
+    syrupType: 'dolce_sauce',
+    syrupName: 'Asian Dolce Sauce',
+    stirSpoon: true,
+    steamTime: null,
+    vessel: 'cold_cup',
+    cupMilkLine: 'top_line',
+    iceTarget: '12mm_rim',
+    topping: 'whip_cream',
+    toppingDetail: 'Whip Cream + 3-4 shakes coffee powder',
+    lid: 'dome_cap',
+    pourSteps: [
+      { type: 'SYRUP', name: 'Asian Dolce Sauce', amountKey: 'pumps' },
+      { type: 'POUR_MILK', milkCode: 'NF', target: 'top_line' },
+      { type: 'ACTION', action: 'STIR_SPOON', label: 'Stir with Spoon' },
+      { type: 'ADD_ICE', target: '12mm_rim' },
+      { type: 'SHOTS', amountKey: 'shots', placement: 'bottom' },
+      { type: 'TOPPING', topping: 'whip_cream', pattern: 'round_and_middle' },
+      { type: 'TOPPING', topping: 'coffee_powder', pattern: '3-4_shakes' },
+      { type: 'LID', lid: 'dome_cap' }
     ]
   }
 ];

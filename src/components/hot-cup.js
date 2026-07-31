@@ -1,5 +1,5 @@
 // Hot Cup SVG Visualizer Component
-// Features 12mm top rim line mark for hot drink milk pour target
+// Features 12mm top rim line mark and Half Cup line mark for hot drink water pour targets
 import { getStarbucksLogoSVG } from './logo.js';
 
 export function createHotCupSVG(fillPct = 0, activeTarget = null) {
@@ -36,6 +36,10 @@ export function createHotCupSVG(fillPct = 0, activeTarget = null) {
         <!-- 12mm Rim Line Mark (Y = 70) -->
         <line x1="28" y1="70" x2="172" y2="70" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 2" class="line-marker ${activeTarget === '12mm_rim' ? 'active-target' : ''}" data-line="12mm_rim" />
         <text x="178" y="74" class="line-text amber-text">12mm Rim</text>
+
+        <!-- Half Cup Line Mark (Y = 160) -->
+        <line x1="33" y1="160" x2="167" y2="160" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="3 2" class="line-marker ${activeTarget === 'half_cup' ? 'active-target' : ''}" data-line="half_cup" />
+        <text x="178" y="164" class="line-text blue-text">Half Cup</text>
       </svg>
     </div>
   `;
