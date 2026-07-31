@@ -1,0 +1,98 @@
+/* Starbucks Thermal Printer Cup Ticket Sticker CSS */
+.ticket-sticker {
+  width: 240px;
+  background: #ffffff;
+  color: #111111;
+  font-family: 'Courier New', Courier, monospace, sans-serif;
+  padding: 14px 16px;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  border: 1px solid #e2e8f0;
+  position: relative;
+  user-select: none;
+}
+
+.ticket-brand {
+  font-family: 'Arial Black', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #006241;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 4px;
+}
+
+.ticket-header {
+  margin-bottom: 10px;
+}
+
+.customer-name {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.temp-size {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.ticket-box-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.box-cell {
+  border: 1.5px solid #1e293b;
+  border-radius: 2px;
+  padding: 4px 6px;
+  min-height: 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fafafa;
+}
+
+.box-label {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.box-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.drink-code-cell {
+  background: #f1f5f9;
+  border-width: 2px;
+}
+
+.drink-code {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #006241;
+}
+
+.ticket-footer {
+  font-size: 10px;
+  line-height: 1.4;
+  color: #475569;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 6px;
+}
+
+.order-summary {
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 2px;
+  display: none; /* Hidden on real ticket to test barista recognition! */
+}
