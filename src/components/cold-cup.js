@@ -1,5 +1,7 @@
 // Cold Cup SVG Visualizer Component
-// Features 3 fill lines (bottom, middle, top), Siren logo in middle, 6mm and 12mm rim pour marks.
+// Features 3 fill lines (bottom, middle, top), official Siren logo in middle, 6mm and 12mm rim pour marks.
+
+import { getStarbucksLogoSVG } from './logo.js';
 
 export function createColdCupSVG(milkFillPct = 0, iceFillPct = 0, activeTarget = null) {
   return `
@@ -16,15 +18,14 @@ export function createColdCupSVG(milkFillPct = 0, iceFillPct = 0, activeTarget =
             <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.75" />
           </linearGradient>
           <clipPath id="coldCupClip">
-            <!-- Tapered Cup Outline -->
             <polygon points="35,280 165,280 180,40 20,40" />
           </clipPath>
         </defs>
 
         <!-- Outer Cup Shell -->
-        <polygon points="35,280 165,280 180,40 20,40" fill="rgba(255,255,255,0.08)" stroke="#cbd5e1" stroke-width="2.5" />
+        <polygon points="35,280 165,280 180,40 20,40" fill="rgba(255,255,255,0.06)" stroke="var(--vessel-stroke)" stroke-width="2.5" />
         <!-- Cup Mouth Rim -->
-        <ellipse cx="100" cy="40" rx="80" ry="8" fill="rgba(255,255,255,0.2)" stroke="#cbd5e1" stroke-width="2" />
+        <ellipse cx="100" cy="40" rx="80" ry="8" fill="rgba(255,255,255,0.15)" stroke="var(--vessel-stroke)" stroke-width="2" />
 
         <!-- Liquid Fill Layer -->
         <g clip-path="url(#coldCupClip)">
@@ -36,12 +37,9 @@ export function createColdCupSVG(milkFillPct = 0, iceFillPct = 0, activeTarget =
           ` : ''}
         </g>
 
-        <!-- Starbucks Siren Logo in Middle -->
-        <g transform="translate(100, 160)">
-          <circle cx="0" cy="0" r="32" fill="#006241" />
-          <circle cx="0" cy="0" r="28" fill="none" stroke="#ffffff" stroke-width="1.5" />
-          <path d="M-10,-8 L0,-20 L10,-8 L6,10 L-6,10 Z" fill="#ffffff" />
-          <text x="0" y="5" font-size="10" font-weight="900" fill="#006241" text-anchor="middle">SBUX</text>
+        <!-- Official Starbucks Siren Logo in Middle -->
+        <g transform="translate(72, 132)">
+          ${getStarbucksLogoSVG(56)}
         </g>
 
         <!-- Cup Lines (Bottom, Middle, Top) -->
@@ -54,15 +52,15 @@ export function createColdCupSVG(milkFillPct = 0, iceFillPct = 0, activeTarget =
         <text x="183" y="73" class="line-text amber-text">12mm Rim</text>
 
         <!-- Top Line (Y = 100) -->
-        <line x1="26" y1="100" x2="174" y2="100" stroke="#111111" stroke-width="3" class="line-marker ${activeTarget === 'top_line' ? 'active-target' : ''}" data-line="top_line" />
+        <line x1="26" y1="100" x2="174" y2="100" stroke="#1e293b" stroke-width="3" class="line-marker ${activeTarget === 'top_line' ? 'active-target' : ''}" data-line="top_line" />
         <text x="183" y="104" class="line-text">Top Line</text>
 
         <!-- Middle Line (Y = 160) -->
-        <line x1="30" y1="160" x2="170" y2="160" stroke="#111111" stroke-width="3" class="line-marker ${activeTarget === 'middle_line' ? 'active-target' : ''}" data-line="middle_line" />
+        <line x1="30" y1="160" x2="170" y2="160" stroke="#1e293b" stroke-width="3" class="line-marker ${activeTarget === 'middle_line' ? 'active-target' : ''}" data-line="middle_line" />
         <text x="183" y="164" class="line-text">Mid Line</text>
 
         <!-- Bottom Line (Y = 220) -->
-        <line x1="33" y1="220" x2="167" y2="220" stroke="#111111" stroke-width="3" class="line-marker ${activeTarget === 'bottom_line' ? 'active-target' : ''}" data-line="bottom_line" />
+        <line x1="33" y1="220" x2="167" y2="220" stroke="#1e293b" stroke-width="3" class="line-marker ${activeTarget === 'bottom_line' ? 'active-target' : ''}" data-line="bottom_line" />
         <text x="183" y="224" class="line-text">Bot Line</text>
       </svg>
     </div>

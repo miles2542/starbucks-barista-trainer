@@ -7,7 +7,6 @@ export function getSRSItemKey(recipeId, size) {
 }
 
 export function updateSRSItem(itemKey, quality) {
-  // quality: 0 (total fail), 3 (pass with effort), 5 (perfect recall)
   const srsData = loadSRSData();
   const current = srsData[itemKey] || {
     repetitions: 0,
@@ -34,7 +33,6 @@ export function updateSRSItem(itemKey, quality) {
     errorCount += 1;
   }
 
-  // Update Ease Factor (SM-2 formula)
   easeFactor = easeFactor + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
   if (easeFactor < 1.3) easeFactor = 1.3;
 
@@ -56,7 +54,6 @@ export function getNextDrillItem() {
 
   for (const recipe of RECIPES) {
     for (const size of SIZES) {
-      // Short size is rare, slightly reduced weight unless requested
       const itemKey = getSRSItemKey(recipe.id, size);
       const data = srsData[itemKey] || {
         repetitions: 0,
@@ -66,10 +63,13 @@ export function getNextDrillItem() {
         lastReviewed: 0
       };
 
-      // Weight formula: items with high error count or low ease factor get higher weight
       let weight = (1 / data.easeFactor) * (1 + data.errorCount * 1.5);
-      if (data.repetitions === 0) weight *= 2.0; // unpracticed items get priority boost
-      if (size === 'short') weight *= 0.5; // short size less frequent
+      if (data.repetitions === 0) weight *= 2.0;
+
+      // Short size is rarely served -> reduce weight to 0.1 (5% probability boost)
+      if (size === 'short') {
+        weight *= 0.1;
+      }
 
       candidates.push({
         recipe,
@@ -80,7 +80,6 @@ export function getNextDrillItem() {
     }
   }
 
-  // Weighted random picker
   const totalWeight = candidates.reduce((sum, c) => sum + c.weight, 0);
   let randomVal = Math.random() * totalWeight;
 

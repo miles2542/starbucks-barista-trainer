@@ -24,8 +24,15 @@ export class Mode1Quiz {
     this.container.innerHTML = `
       <div class="quiz-card card-glass">
         <div class="quiz-header">
-          <span class="quiz-badge ${recipe.temp}">${recipe.temp.toUpperCase()}</span>
-          <span class="quiz-size">${SIZE_NAMES[size]}</span>
+          <div class="quiz-meta-row">
+            <div>
+              <span class="quiz-badge ${recipe.temp}">${recipe.temp.toUpperCase()}</span>
+              <span class="quiz-size">${SIZE_NAMES[size]}</span>
+            </div>
+            <button id="refreshQuizBtn" class="btn btn-secondary btn-sm" title="Skip to another drink">
+              🔄 Refresh Drink
+            </button>
+          </div>
           <h2 class="quiz-title">${recipe.name} (${recipe.code})</h2>
         </div>
 
@@ -83,13 +90,20 @@ export class Mode1Quiz {
           </div>
 
           <div class="quiz-actions">
-            <button type="submit" class="btn btn-primary btn-lg">Submit Answer [Enter]</button>
+            <button type="submit" class="btn btn-primary btn-lg full-width">Submit Answer [Enter]</button>
           </div>
         </form>
 
         <div id="quizResult" class="quiz-result hidden"></div>
       </div>
     `;
+
+    const refreshBtn = this.container.querySelector('#refreshQuizBtn');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => {
+        if (this.onComplete) this.onComplete();
+      });
+    }
 
     const form = this.container.querySelector('#quizForm');
     form.addEventListener('submit', (e) => {
@@ -145,7 +159,6 @@ export class Mode1Quiz {
       }
     }
 
-    // SRS Quality rating: 5 = 100% correct, 0 = failed
     const quality = isCorrect ? 5 : 0;
     updateSRSItem(itemKey, quality);
     recordDrillResult(itemKey, isCorrect, { mode: 'mode1', errors });

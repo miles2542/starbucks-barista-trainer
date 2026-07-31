@@ -1,5 +1,6 @@
 // Hot Cup SVG Visualizer Component
 // Features 12mm top rim line mark for hot drink milk pour target
+import { getStarbucksLogoSVG } from './logo.js';
 
 export function createHotCupSVG(fillPct = 0, activeTarget = null) {
   return `
@@ -17,7 +18,7 @@ export function createHotCupSVG(fillPct = 0, activeTarget = null) {
         </defs>
 
         <!-- Paper Cup Body -->
-        <polygon points="40,280 160,280 175,40 25,40" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+        <polygon points="40,280 160,280 175,40 25,40" fill="#ffffff" stroke="var(--vessel-stroke)" stroke-width="2" />
         <ellipse cx="100" cy="40" rx="75" ry="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" />
 
         <!-- Liquid Fill Layer -->
@@ -28,10 +29,8 @@ export function createHotCupSVG(fillPct = 0, activeTarget = null) {
         </g>
 
         <!-- Starbucks Siren Logo -->
-        <g transform="translate(100, 160)">
-          <circle cx="0" cy="0" r="30" fill="#006241" />
-          <circle cx="0" cy="0" r="26" fill="none" stroke="#ffffff" stroke-width="1.5" />
-          <text x="0" y="5" font-size="9" font-weight="900" fill="#ffffff" text-anchor="middle">STARBUCKS</text>
+        <g transform="translate(73, 132)">
+          ${getStarbucksLogoSVG(54)}
         </g>
 
         <!-- 12mm Rim Line Mark (Y = 70) -->

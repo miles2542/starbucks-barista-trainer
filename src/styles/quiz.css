@@ -1,56 +1,62 @@
 /* Mode 1 Quiz CSS */
 .quiz-card {
-  max-width: 540px;
+  max-width: 520px;
   margin: 0 auto;
-  padding: 28px;
-  border-radius: 12px;
+  padding: 24px;
+  border-radius: 8px;
 }
 
 .quiz-header {
-  margin-bottom: 24px;
-  text-align: center;
+  margin-bottom: 20px;
+}
+
+.quiz-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
 }
 
 .quiz-badge {
   display: inline-block;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 12px;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.5px;
-  margin-right: 8px;
+  margin-right: 6px;
 }
 
 .quiz-badge.hot {
-  background: rgba(239, 68, 68, 0.2);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 .quiz-badge.iced {
-  background: rgba(56, 189, 248, 0.2);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(2, 132, 199, 0.15);
+  color: #0284c7;
+  border: 1px solid rgba(2, 132, 199, 0.3);
 }
 
 .quiz-size {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
-  color: #cbd5e1;
+  color: var(--text-muted);
 }
 
 .quiz-title {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
-  margin-top: 8px;
-  color: #ffffff;
+  color: var(--text-main);
+  text-align: center;
 }
 
 .quiz-form .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
 .form-group.full-width {
@@ -59,45 +65,45 @@
 
 .form-group label {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: #94a3b8;
-  margin-bottom: 6px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
 }
 
 .form-group input,
 .form-group select {
   width: 100%;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-radius: 6px;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1.5px solid #334155;
-  color: #f8fafc;
-  font-size: 15px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-main);
+  font-size: 14px;
   font-weight: 600;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.15s;
 }
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: #006241;
-  box-shadow: 0 0 0 3px rgba(0, 98, 65, 0.3);
+  border-color: var(--sbux-green);
+  box-shadow: 0 0 0 3px rgba(0, 98, 65, 0.2);
 }
 
 .checkbox-label {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  color: #cbd5e1;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-main);
   cursor: pointer;
 }
 
 .checkbox-label input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: #006241;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--sbux-green);
 }
 
 .quiz-actions {
@@ -105,43 +111,45 @@
 }
 
 .quiz-result {
-  margin-top: 24px;
-  padding: 20px;
+  margin-top: 20px;
+  padding: 16px;
   border-radius: 8px;
   text-align: center;
-  animation: fadeIn 0.25s ease-out;
+  animation: fadeIn 0.2s ease-out;
 }
 
 .result-success {
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(16, 185, 129, 0.12);
   border: 1px solid #10b981;
-  color: #34d399;
+  color: #059669;
 }
 
 .result-error {
-  background: rgba(239, 68, 68, 0.15);
+  background: rgba(239, 68, 68, 0.12);
   border: 1px solid #ef4444;
-  color: #f87171;
+  color: #dc2626;
 }
 
 .result-icon {
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 900;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .error-list {
   text-align: left;
-  margin: 12px 0;
-  padding-left: 20px;
+  margin: 10px 0;
+  padding-left: 18px;
+  font-size: 13px;
 }
 
 .correction-box {
-  background: rgba(15, 23, 42, 0.6);
-  padding: 10px 14px;
+  background: var(--stage-bg);
+  padding: 8px 12px;
   border-radius: 6px;
-  margin-top: 12px;
-  font-size: 13px;
-  color: #f1f5f9;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--text-main);
   text-align: left;
+  border: 1px solid var(--panel-border);
 }

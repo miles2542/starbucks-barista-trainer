@@ -56,7 +56,10 @@ export class BarStation {
       <div class="bar-station-layout">
         <!-- Left Panel: Ticket Sticker -->
         <div class="station-side ticket-side">
-          <div class="side-title font-mono">1. READ TICKET STICKER</div>
+          <div class="side-header">
+            <span class="side-title font-mono">1. TICKET STICKER</span>
+            <button id="refreshTicketBtn" class="btn btn-secondary btn-sm" title="Refresh order ticket">🔄 Refresh</button>
+          </div>
           ${renderTicketHTML(this.currentOrder)}
           <div class="hotkey-tip card-glass mt-4">
             <div class="tip-title">⚡ FAST HOTKEYS:</div>
@@ -135,7 +138,7 @@ export class BarStation {
                     <option value="Mocha Sauce">Mocha Sauce</option>
                     <option value="Classic Syrup">Classic Syrup</option>
                   </select>
-                  <input type="number" id="syrupPumpsInput" min="1" max="10" value="2" style="width: 60px;">
+                  <input type="number" id="syrupPumpsInput" min="1" max="10" value="2" style="width: 55px;">
                   <button id="addSyrupBtn" class="btn btn-primary btn-sm">Add</button>
                 </div>
               </div>
@@ -144,7 +147,7 @@ export class BarStation {
               <div class="action-card">
                 <div class="action-title">QUEUE Q-SHOTS [Q]</div>
                 <div class="flex-row gap-2">
-                  <input type="number" id="shotsCountInput" min="1" max="10" value="${recipe.shots[size]}" style="width: 60px;">
+                  <input type="number" id="shotsCountInput" min="1" max="10" value="${recipe.shots[size]}" style="width: 55px;">
                   <select id="shotPlacementSelect">
                     <option value="bottom">Bottom of Cup</option>
                     <option value="top">Pour ON TOP (Macchiato)</option>
@@ -226,7 +229,7 @@ export class BarStation {
             </div>
 
             <!-- Submit Final Cup Button -->
-            <button id="submitCupBtn" class="btn btn-accent btn-lg full-width mt-4">
+            <button id="submitCupBtn" class="btn btn-accent btn-lg full-width mt-3">
               FINISH & CONNECT [ENTER]
             </button>
           </div>
@@ -245,6 +248,14 @@ export class BarStation {
   attachEventListeners() {
     window.removeEventListener('keydown', this.boundKeyHandler);
     window.addEventListener('keydown', this.boundKeyHandler);
+
+    // Refresh Ticket Button
+    const refreshBtn = this.container.querySelector('#refreshTicketBtn');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => {
+        if (this.onNextDrill) this.onNextDrill();
+      });
+    }
 
     // Milk selection buttons
     this.container.querySelectorAll('.milk-btn').forEach(btn => {

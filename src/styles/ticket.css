@@ -6,10 +6,11 @@
   font-family: 'Courier New', Courier, monospace, sans-serif;
   padding: 14px 16px;
   border-radius: 4px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  border: 1px solid #cbd5e1;
   position: relative;
   user-select: none;
+  margin: 0 auto;
 }
 
 .ticket-brand {
@@ -50,24 +51,32 @@
   border: 1.5px solid #1e293b;
   border-radius: 2px;
   padding: 4px 6px;
-  min-height: 38px;
+  min-height: 42px;
   display: flex;
   flex-direction: column;
+  align-items: center; /* Centered layout */
   justify-content: space-between;
   background: #fafafa;
 }
 
 .box-label {
   font-size: 9px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  color: #64748b;
+  color: #475569;
+  text-align: center;
 }
 
 .box-value {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
   color: #0f172a;
+  text-align: center; /* Centered value text */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
 }
 
 .drink-code-cell {
@@ -80,6 +89,7 @@
   font-weight: 900;
   letter-spacing: 1px;
   color: #006241;
+  text-align: center;
 }
 
 .ticket-footer {
@@ -94,5 +104,5 @@
   font-weight: 700;
   color: #0f172a;
   margin-bottom: 2px;
-  display: none; /* Hidden on real ticket to test barista recognition! */
+  display: none;
 }

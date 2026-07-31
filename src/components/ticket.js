@@ -1,18 +1,27 @@
 // Starbucks Cup Ticket Sticker Generator & Component
 import { RECIPES, SIZES, MILKS } from '../data/recipes.js';
 
+export function getRandomSizeWeighted() {
+  // Drastically reduce Short size chance (5% Short, 35% Tall, 40% Grande, 20% Venti)
+  const rand = Math.random();
+  if (rand < 0.05) return 'short';
+  if (rand < 0.40) return 'tall';
+  if (rand < 0.80) return 'grande';
+  return 'venti';
+}
+
 export function generateRandomOrder() {
   const isModified = Math.random() < 0.10; // 10% modified, 90% base recipe
   const recipe = RECIPES[Math.floor(Math.random() * RECIPES.length)];
-  const size = SIZES[Math.floor(Math.random() * SIZES.length)];
+  const size = getRandomSizeWeighted();
 
   const order = {
     recipe,
     size,
     isModified,
     milk: MILKS[0], // Whole Milk by default
-    shotsModifier: 0, // extra/less shots
-    syrupModifier: 0, // extra/less pumps
+    shotsModifier: 0,
+    syrupModifier: 0,
     customNote: '',
     ticketBox: {
       decaf: '',
