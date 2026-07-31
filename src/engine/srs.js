@@ -78,14 +78,22 @@ export function updateSRSItem(recipeId, size, quality) {
     }
   }
 
-  // 3. Starvation Limit Adjustment & Reset
-  recipeEntry.drillsSinceLastSeen = 0;
-  if (quality >= 3) {
-    // Correct answer -> expand starvation limit
-    recipeEntry.starvationLimit = Math.min(25, recipeEntry.starvationLimit + 2);
-  } else {
-    // Incorrect answer -> tighten starvation limit so drink re-appears much sooner
-    recipeEntry.starvationLimit = Math.max(4, recipeEntry.starvationLimit - 3);
+  // 3. Starvation Counter Update (ONLY ON EVALUATION, NEVER ON REFRESH)
+  // Reset target recipe counter, increment for all unpicked recipes
+  for (const recipe of RECIPES) {
+    if (!srsData[recipe.id]) {
+      srsData[recipe.id] = { easeFactor: 2.5, errorCount: 0, drillsSinceLastSeen: 0, starvationLimit: 8, sizes: {} };
+    }
+    if (recipe.id === recipeId) {
+      srsData[recipe.id].drillsSinceLastSeen = 0;
+      if (quality >= 3) {
+        srsData[recipe.id].starvationLimit = Math.min(25, srsData[recipe.id].starvationLimit + 2);
+      } else {
+        srsData[recipe.id].starvationLimit = Math.max(4, srsData[recipe.id].starvationLimit - 3);
+      }
+    } else {
+      srsData[recipe.id].drillsSinceLastSeen += 1;
+    }
   }
 
   saveSRSData(srsData);
@@ -178,15 +186,7 @@ export function getNextDrillItem() {
     sizeRand -= candidate.weight;
   }
 
-  // Increment drillsSinceLastSeen for all UNPICKED parent recipes
-  for (const recipe of RECIPES) {
-    if (recipe.id !== chosenRecipe.id) {
-      srsData[recipe.id].drillsSinceLastSeen += 1;
-    }
-  }
-
-  saveSRSData(srsData);
-
+  // Pure read-only selection: DO NOT increment drillsSinceLastSeen on getNextDrillItem()
   const itemKey = getSRSItemKey(chosenRecipe.id, chosenSize);
   return {
     recipe: chosenRecipe,
