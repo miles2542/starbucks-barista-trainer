@@ -4,6 +4,7 @@ import { BarStation } from './components/bar-station.js';
 import { renderDashboardHTML, attachDashboardListeners } from './components/dashboard.js';
 import { getNextDrillItem } from './engine/srs.js';
 import { getStarbucksLogoSVG } from './components/logo.js';
+import { getSyncCode, setSyncCode, pullProgressFromCloud, pushProgressToCloud } from './utils/cloudSync.js';
 
 class App {
   constructor() {
@@ -14,17 +15,29 @@ class App {
     this.themeToggleBtn = document.getElementById('themeToggleBtn');
     this.brandLogoEl = document.getElementById('brandLogo');
 
+    this.syncCodeInput = document.getElementById('syncCodeInput');
+    this.syncNowBtn = document.getElementById('syncNowBtn');
+
     this.currentView = 'mode1';
     this.currentTheme = localStorage.getItem('sbux_theme') || 'light';
     this.mode1Component = null;
     this.mode2Component = null;
   }
 
-  init() {
+  async init() {
     this.applyTheme(this.currentTheme);
     this.renderHeaderLogo();
     this.bindNavigation();
     this.bindThemeToggle();
+    this.bindCloudSync();
+    
+    // Auto-pull progress from cloud if sync code is set
+    const activeSyncCode = getSyncCode();
+    if (activeSyncCode) {
+      this.syncCodeInput.value = activeSyncCode;
+      await pullProgressFromCloud();
+    }
+
     this.switchView('mode1');
   }
 
@@ -55,6 +68,33 @@ class App {
       this.themeToggleBtn.addEventListener('click', () => {
         const nextTheme = this.currentTheme === 'light' ? 'dark' : 'light';
         this.applyTheme(nextTheme);
+      });
+    }
+  }
+
+  bindCloudSync() {
+    if (this.syncCodeInput && this.syncNowBtn) {
+      this.syncNowBtn.addEventListener('click', async () => {
+        const rawCode = this.syncCodeInput.value;
+        if (!rawCode) {
+          alert('Please enter a Sync Code (e.g. MILES) to sync across devices!');
+          return;
+        }
+        const clean = setSyncCode(rawCode);
+        this.syncCodeInput.value = clean;
+
+        this.syncNowBtn.textContent = '⏳ Syncing...';
+        const pullRes = await pullProgressFromCloud();
+        if (pullRes.success) {
+          alert(`Cloud Progress Synced successfully! Sync Code: ${clean}`);
+        } else {
+          // If no cloud data yet, push local data to create cloud record
+          await pushProgressToCloud();
+          alert(`Created new Cloud Sync record for code: ${clean}`);
+        }
+        this.syncNowBtn.textContent = '☁️ Synced';
+        setTimeout(() => { this.syncNowBtn.textContent = '☁️ Sync'; }, 3000);
+        this.switchView(this.currentView);
       });
     }
   }

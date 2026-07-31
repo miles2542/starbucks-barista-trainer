@@ -116,6 +116,25 @@ body {
   border-color: var(--sbux-light-green);
 }
 
+.cloud-sync-widget {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 6px;
+}
+
+.cloud-sync-widget input {
+  width: 110px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-main);
+  text-transform: uppercase;
+}
+
 .theme-toggle-btn {
   background: transparent;
   border: 1px solid var(--panel-border);
