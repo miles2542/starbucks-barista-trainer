@@ -6,7 +6,7 @@ import { createHotCupSVG } from './hot-cup.js';
 import { validateDrinkAssembly } from '../engine/validator.js';
 import { updateSRSItem } from '../engine/srs.js';
 import { recordDrillResult } from '../utils/storage.js';
-import { MILKS } from '../data/recipes.js';
+import { MILKS, POUR_LINE_REGISTRY, ICE_LINE_REGISTRY, SYRUP_REGISTRY, TOPPING_REGISTRY, FOAM_REGISTRY } from '../data/recipes.js';
 
 export class BarStation {
   constructor(containerEl, onNextDrill) {
@@ -51,7 +51,7 @@ export class BarStation {
         if (step.steamTime !== 'no_steam') pitcherMilkPct = 85;
       }
       if (step.type === 'POUR_MILK') {
-        milkFillPct = step.target === 'top_line' ? 78 : (step.target === '12mm_rim' ? 88 : (step.target === 'logo_top' ? 68 : 55));
+        milkFillPct = step.target === 'top_line' ? 78 : (step.target === '6mm_below_top_line' ? 72 : (step.target === '12mm_rim' ? 88 : (step.target === 'logo_top' ? 64 : 55)));
         activeTarget = step.target;
       }
       if (step.type === 'ADD_ICE') {
@@ -151,10 +151,9 @@ export class BarStation {
               <div class="action-card">
                 <div class="action-title">1-TAP PUMP SYRUP / SAUCE</div>
                 <div class="chip-row mb-1">
-                  <button class="chip-btn ${this.selectedSyrupName === 'Asian Dolce Sauce' ? 'active' : ''}" data-syrup="Asian Dolce Sauce">AD Sauce</button>
-                  <button class="chip-btn ${this.selectedSyrupName === 'Mocha Sauce' ? 'active' : ''}" data-syrup="Mocha Sauce">Mocha</button>
-                  <button class="chip-btn ${this.selectedSyrupName === 'Vanilla Syrup' ? 'active' : ''}" data-syrup="Vanilla Syrup">Vanilla</button>
-                  <button class="chip-btn ${this.selectedSyrupName === 'Classic Syrup' ? 'active' : ''}" data-syrup="Classic Syrup">Classic</button>
+                  ${SYRUP_REGISTRY.map(s => `
+                    <button class="chip-btn ${this.selectedSyrupName === s.id ? 'active' : ''}" data-syrup="${s.id}">${s.label}</button>
+                  `).join('')}
                 </div>
                 <div class="chip-row">
                   <span class="chip-label">Pumps:</span>
@@ -210,10 +209,9 @@ export class BarStation {
               <div class="action-card">
                 <div class="action-title">POUR MILK TO LINE [P] (ALWAYS VISIBLE)</div>
                 <div class="chip-row">
-                  <button class="chip-btn pour-milk-chip flex-1" data-target="middle_line">Middle Line</button>
-                  <button class="chip-btn pour-milk-chip flex-1" data-target="top_line">Top Line</button>
-                  <button class="chip-btn pour-milk-chip flex-1" data-target="logo_top">Top of Logo</button>
-                  <button class="chip-btn pour-milk-chip flex-1" data-target="12mm_rim">12mm Rim</button>
+                  ${POUR_LINE_REGISTRY.map(pl => `
+                    <button class="chip-btn pour-milk-chip" data-target="${pl.id}">${pl.label}</button>
+                  `).join('')}
                 </div>
               </div>
 
@@ -221,9 +219,9 @@ export class BarStation {
               <div class="action-card">
                 <div class="action-title">ADD ICE TO LINE [I] (ALWAYS VISIBLE)</div>
                 <div class="chip-row">
-                  <button class="chip-btn ice-chip flex-1" data-target="logo_top">Top of Logo</button>
-                  <button class="chip-btn ice-chip flex-1" data-target="12mm_rim">12mm Rim</button>
-                  <button class="chip-btn ice-chip flex-1" data-target="6mm_rim">6mm Rim</button>
+                  ${ICE_LINE_REGISTRY.map(il => `
+                    <button class="chip-btn ice-chip flex-1" data-target="${il.id}">${il.label}</button>
+                  `).join('')}
                 </div>
               </div>
 
@@ -231,8 +229,9 @@ export class BarStation {
               <div class="action-card">
                 <div class="action-title">POUR COLD FOAM</div>
                 <div class="chip-row">
-                  <button class="chip-btn foam-chip flex-1" data-foam="scde_foam">SCDE Foam to 6mm</button>
-                  <button class="chip-btn foam-chip flex-1" data-foam="coconut_foam">Coconut Foam to 6mm</button>
+                  ${FOAM_REGISTRY.map(f => `
+                    <button class="chip-btn foam-chip flex-1" data-foam="${f.foamType}">${f.label}</button>
+                  `).join('')}
                 </div>
               </div>
 
@@ -240,12 +239,14 @@ export class BarStation {
               <div class="action-card">
                 <div class="action-title">ADD TOPPING [D]</div>
                 <div class="chip-row mb-1">
-                  <button class="chip-btn topping-chip flex-1" data-topping="whip_cream" data-pattern="round_and_middle">Whip Cream</button>
-                  <button class="chip-btn topping-chip flex-1" data-topping="caramel_drizzle" data-pattern="7-7-2">Caramel 7-7-2</button>
+                  ${TOPPING_REGISTRY.slice(0, 2).map(t => `
+                    <button class="chip-btn topping-chip flex-1" data-topping="${t.topping}" data-pattern="${t.pattern}">${t.label}</button>
+                  `).join('')}
                 </div>
                 <div class="chip-row">
-                  <button class="chip-btn topping-chip flex-1" data-topping="cinnamon_powder" data-pattern="3-4_shakes">Cinnamon (3-4 Shakes)</button>
-                  <button class="chip-btn topping-chip flex-1" data-topping="coffee_powder" data-pattern="3-4_shakes">Coffee Powder (3-4 Shakes)</button>
+                  ${TOPPING_REGISTRY.slice(2).map(t => `
+                    <button class="chip-btn topping-chip flex-1" data-topping="${t.topping}" data-pattern="${t.pattern}">${t.label}</button>
+                  `).join('')}
                 </div>
               </div>
 
@@ -568,6 +569,7 @@ function formatStepSummary(step) {
 function formatLineName(key) {
   const names = {
     'top_line': 'Top Line',
+    '6mm_below_top_line': '6mm Below Top Line',
     'middle_line': 'Middle Line',
     'bottom_line': 'Bottom Line',
     'logo_top': 'Top of Logo',

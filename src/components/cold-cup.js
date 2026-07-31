@@ -1,5 +1,5 @@
 // Cold Cup SVG Visualizer Component
-// Features 4 fill lines (bottom, middle, top, logo top), Siren logo in middle, 6mm and 12mm rim pour marks.
+// Features fill lines (bottom, middle, logo top, 6mm below top, top line, 12mm rim, 6mm rim) and official Siren logo.
 
 import { getStarbucksLogoSVG } from './logo.js';
 
@@ -38,8 +38,8 @@ export function createColdCupSVG(milkFillPct = 0, iceFillPct = 0, activeTarget =
         </g>
 
         <!-- Official Starbucks Siren Logo in Middle -->
-        <g transform="translate(72, 132)">
-          ${getStarbucksLogoSVG(56)}
+        <g transform="translate(64, 124)">
+          ${getStarbucksLogoSVG(72)}
         </g>
 
         <!-- Cup Fill Lines -->
@@ -54,6 +54,10 @@ export function createColdCupSVG(milkFillPct = 0, iceFillPct = 0, activeTarget =
         <!-- Top Line (Y = 100) -->
         <line x1="26" y1="100" x2="174" y2="100" stroke="#1e293b" stroke-width="3" class="line-marker ${activeTarget === 'top_line' ? 'active-target' : ''}" data-line="top_line" />
         <text x="183" y="104" class="line-text">Top Line</text>
+
+        <!-- 6mm Below Top Line (Y = 114) -->
+        <line x1="27" y1="114" x2="173" y2="114" stroke="#ec4899" stroke-width="2.5" stroke-dasharray="3 2" class="line-marker ${activeTarget === '6mm_below_top_line' ? 'active-target' : ''}" data-line="6mm_below_top_line" />
+        <text x="183" y="118" class="line-text pink-text">6mm Below Top</text>
 
         <!-- Logo Top Line (Y = 128) -->
         <line x1="28" y1="128" x2="172" y2="128" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="3 2" class="line-marker ${activeTarget === 'logo_top' ? 'active-target' : ''}" data-line="logo_top" />

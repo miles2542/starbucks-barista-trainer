@@ -1,4 +1,4 @@
-// Starbucks Barista Recipe Database & Schema Definition
+// Starbucks Barista Recipe Database & Extensible Schema Definition
 
 export const SIZES = ['short', 'tall', 'grande', 'venti'];
 export const SIZE_NAMES = {
@@ -15,6 +15,40 @@ export const MILKS = [
   { id: 'oat', name: 'Oat Milk', code: 'OM' },
   { id: 'soy', name: 'Soy Milk', code: 'SM' },
   { id: 'almond', name: 'Almond Milk', code: 'AM' }
+];
+
+// Extensible System Registries for Action Chips & Validation
+export const POUR_LINE_REGISTRY = [
+  { id: 'middle_line', label: 'Middle Line' },
+  { id: 'top_line', label: 'Top Line' },
+  { id: '6mm_below_top_line', label: '6mm Below Top Line' },
+  { id: 'logo_top', label: 'Top of Logo' },
+  { id: '12mm_rim', label: '12mm Rim' }
+];
+
+export const ICE_LINE_REGISTRY = [
+  { id: 'logo_top', label: 'Top of Logo' },
+  { id: '12mm_rim', label: '12mm Rim' },
+  { id: '6mm_rim', label: '6mm Rim' }
+];
+
+export const SYRUP_REGISTRY = [
+  { id: 'Asian Dolce Sauce', label: 'AD Sauce' },
+  { id: 'Mocha Sauce', label: 'Mocha' },
+  { id: 'Vanilla Syrup', label: 'Vanilla' },
+  { id: 'Classic Syrup', label: 'Classic' }
+];
+
+export const TOPPING_REGISTRY = [
+  { topping: 'whip_cream', pattern: 'round_and_middle', label: 'Whip Cream' },
+  { topping: 'caramel_drizzle', pattern: '7-7-2', label: 'Caramel 7-7-2' },
+  { topping: 'cinnamon_powder', pattern: '3-4_shakes', label: 'Cinnamon (3-4 Shakes)' },
+  { topping: 'coffee_powder', pattern: '3-4_shakes', label: 'Coffee Powder (3-4 Shakes)' }
+];
+
+export const FOAM_REGISTRY = [
+  { foamType: 'scde_foam', label: 'SCDE Foam to 6mm' },
+  { foamType: 'coconut_foam', label: 'Coconut Foam to 6mm' }
 ];
 
 export const RECIPES = [
@@ -221,14 +255,14 @@ export const RECIPES = [
     stirSpoon: true,
     steamTime: null,
     vessel: 'cold_cup',
-    cupMilkLine: 'top_line',
+    cupMilkLine: '6mm_below_top_line', // CRITICAL: 6mm below Top Line!
     iceTarget: '12mm_rim',
     topping: 'whip_cream',
     toppingDetail: 'Whip Cream + 3-4 shakes coffee powder',
     lid: 'dome_cap',
     pourSteps: [
       { type: 'SYRUP', name: 'Asian Dolce Sauce', amountKey: 'pumps' },
-      { type: 'POUR_MILK', milkCode: 'NF', target: 'top_line' },
+      { type: 'POUR_MILK', milkCode: 'NF', target: '6mm_below_top_line' },
       { type: 'ACTION', action: 'STIR_SPOON', label: 'Stir with Spoon' },
       { type: 'ADD_ICE', target: '12mm_rim' },
       { type: 'SHOTS', amountKey: 'shots', placement: 'bottom' },
